@@ -1,0 +1,1 @@
+Read and follow the [repository research instructions](../AGENTS.md) for every task. They define the required reporting, figure numbering, Python package and Git workflow. Work directly on `main` unless the user explicitly requests a branch or pull request. If the current tool cannot push directly, report the limitation.

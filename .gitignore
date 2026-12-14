@@ -1,0 +1,28 @@
+# Local environments, credentials and operating system files
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Python and notebook caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+build/
+dist/
+.coverage
+
+# Local Quarto state. Keep rendered Markdown and report figures tracked.
+.quarto/
+*_cache/
+
+# Keep local inputs and large intermediates out of version control by default.
+data/raw/
+data/private/
+data/interim/
