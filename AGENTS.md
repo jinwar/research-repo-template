@@ -5,9 +5,9 @@ Apply these instructions to every analysis in this repository. Follow any explic
 ## Required defaults
 
 1. **Commit and push directly to `main` after each completed analysis or revision.** This is standing authorization. Do not wait for another approval. Create a separate branch or open a pull request only if the user explicitly asks for that action.
-2. **Deliver GitHub Markdown with static figures.** Use Quarto and Python. Build HTML only when the user explicitly requests HTML or an interactive report for the current task.
+2. **Use Python and plain Markdown by default.** Run Python scripts to generate static figures and numerical outputs. Write the scientific report directly in the GitHub-readable `.md` file. Build HTML only when the user explicitly requests HTML or an interactive report for the current task.
 3. **Number every figure in each report.** Begin at Figure 1 in every report. Number consecutively in reading order.
-4. **Make Python code reusable.** Prefer extending an importable package over duplicating logic in scripts, notebooks or report cells.
+4. **Make Python code reusable.** Prefer extending an importable package over duplicating logic in scripts, notebooks or reports.
 
 A question about existing work calls for an answer. If no files change, do not create a commit.
 
@@ -24,14 +24,13 @@ Preserve existing naming and numbering. Otherwise use a three-digit analysis ID 
 
 | Location | Purpose |
 | --- | --- |
-| `README.md` | Project objective and analysis index with the question, key finding and relative link to each rendered report |
+| `README.md` | Project objective and analysis index with the question, key finding and relative link to each Markdown report |
 | `pyproject.toml` | Installable Python package, dependencies and supported Python versions |
 | `src/<package>/` | Reusable input readers, processing, numerical methods, plotting and validation |
 | `config/<id>_<name>.json` | Analysis parameters, input references, units and seeds |
 | `scripts/<id>_<name>.py` | Entry point that loads settings, calls the package and saves outputs |
 | `results/<id>/` | Shareable CSV or JSON outputs and run metadata |
-| `reports/<id>_<name>.qmd` | Editable Quarto source with narrative, equations and short reporting cells |
-| `reports/<id>_<name>.md` | Rendered scientific report for GitHub review |
+| `reports/<id>_<name>.md` | Editable scientific report and primary GitHub review document |
 | `reports/figures/<id>/` | Static figures with stable, descriptive filenames |
 | `tests/` | Numerical checks and regression tests |
 
@@ -39,7 +38,7 @@ Preserve existing naming and numbering. Otherwise use a three-digit analysis ID 
 
 - Inspect the existing package before writing new code. Reuse or extend suitable functions. For a new project, choose a meaningful package name and use a standard `src/` layout. Document installation and use normal imports without modifying `sys.path`.
 - Give reusable functions explicit inputs and return values. Document units, shapes, conventions and invalid inputs. Keep paths, thresholds, project names and seeds configurable. Separate computation from file access and plotting. Avoid import-time side effects.
-- Keep scripts and Quarto cells short. Notebooks are useful for exploration. Move stable methods into the package and remove dependencies on hidden notebook state.
+- Keep analysis scripts short. Notebooks are useful for exploration. Move stable methods into the package and remove dependencies on hidden notebook state.
 - Record data versions, sampling, coordinate conventions, preprocessing order, missing values, exclusions and sample counts where relevant. Explain material assumptions and processing choices.
 - Test reusable methods against known values, limiting cases or an independent calculation. Cover important edge cases. Compare methods on equivalent data and criteria. Check sensitivity to consequential settings and potential data leakage where relevant.
 - Derive reported values, tables and figures from the same computed results. Reuse expensive outputs only when their inputs, code and settings match. Record any reuse. Never claim an unexecuted calculation or test succeeded.
@@ -61,22 +60,24 @@ Open with the main finding, its magnitude, units and the comparison. If inconclu
 - Keep filenames, dimensions, axes, color limits and normalization stable across comparable revisions. Explain changes that affect interpretation.
 - Inspect the rendered figures. Check for clipping, overlap, missing data, skipped or duplicated numbers and stale cross-references. Match figure numbers across formats.
 
-## Render the requested formats
+## Keep the Markdown report synchronized
 
-Edit the Quarto source and regenerate the Markdown. Set `format: gfm` and hide implementation code with `echo: false` under `execute`. Investigate warnings and disclose any that affect interpretation. Substitute the actual report path in the command below.
+1. Run the analysis script and save the static figures and small CSV or JSON results. Investigate warnings and disclose any that affect interpretation.
+2. Write or update the `.md` report directly. Embed figures with relative Markdown paths. Keep implementation code and console output in the computation workflow. Routine reports require no Quarto, Jupyter, `.qmd` file or separate rendering step.
+3. After each rerun, check every affected value, table, caption, interpretation and README finding against the saved results. Verify units, rounding and comparison baselines. Automate checks for recurring numerical claims where practical. If a result changes, update the conclusion and explain why.
 
-```sh
-quarto render "reports/<id>_<name>.qmd" --to gfm
-```
+### Optional formats
+
+Use Quarto only when the requested deliverable benefits from it, such as a parameterized report or publication-quality PDF. Keep Quarto dependencies and rendering commands out of the default workflow. If a project uses Quarto to generate a particular report, edit its source and regenerate the corresponding Markdown so the two stay synchronized.
 
 **HTML is opt-in for each task.** Routine analysis, revisions, scripts, build hooks and continuous integration must leave HTML and separate widgets untouched. A previous request does not carry over. If an older HTML snapshot is stale, identify it as such and point to current Markdown.
 
-Only on explicit request, produce a self-contained companion HTML report from the same source and results. Preserve the Markdown version. Embed the required assets and offline-compatible equations. Use controls that answer a scientific question. Test the downloaded file offline and verify numerical agreement with the static report. Do not deploy a website unless explicitly authorized.
+Only on explicit request, produce a self-contained companion HTML report from the same verified results. Preserve the Markdown version. Embed the required assets and offline-compatible equations. Use controls that answer a scientific question. Test the downloaded file offline and verify numerical agreement with the static report. Do not deploy a website unless explicitly authorized.
 
 ## Finish each analysis
 
 1. Run the relevant tests and verify reported numbers against saved outputs. Check equations, captions, figure numbering, links and reproducibility. Correct failures when possible. Accurately report any unverified parts.
-2. Update the README index. Review the diff and stage only the intended changes, including package code, tests, configuration, Quarto source, Markdown, figures and shareable results. Preserve unrelated work.
+2. Update the README index. Review the diff and stage only the intended changes, including package code, tests, configuration, Markdown, figures, shareable results and any optional report source used. Preserve unrelated work.
 3. **Commit each completed analysis or revision separately and immediately push it to `main`.** Include the analysis ID and a concise description in the commit message. Use `git push origin main` or the equivalent direct GitHub operation. Do not batch unrelated analyses or create an automatic branch or PR.
 4. Verify the commit reached the remote. If permissions, conflicts or branch protection prevent the push, preserve the work and explain the blocker. Never force-push, bypass protections, discard user edits or silently switch to a pull request.
-5. Give the user the rendered report link, key finding, verification status, material limitations and commit link. Include the HTML link only when requested.
+5. Give the user the GitHub Markdown report link, key finding, verification status, material limitations and commit link. Include the HTML link only when requested.
