@@ -8,6 +8,7 @@ Apply these instructions to every analysis in this repository. Follow any explic
 2. **Use Python and plain Markdown by default.** Run Python scripts to generate static figures and numerical outputs. Write the scientific report directly in the GitHub-readable `.md` file. Build HTML only when the user explicitly requests HTML or an interactive report for the current task.
 3. **Number every figure in each report.** Begin at Figure 1 in every report. Number consecutively in reading order.
 4. **Make Python code reusable.** Prefer extending an importable package over duplicating logic in scripts, notebooks or reports.
+5. **Focus reports on how the data were processed and plotted.** Keep observations brief and quantitative. Reserve scientific interpretation for requests that call for it.
 
 A question about existing work calls for an answer. If no files change, do not create a commit.
 
@@ -24,7 +25,7 @@ Preserve existing naming and numbering. Otherwise use a three-digit analysis ID 
 
 | Location | Purpose |
 | --- | --- |
-| `README.md` | Project objective and analysis index with the question, key finding and relative link to each Markdown report |
+| `README.md` | Project objective and analysis index with the objective, main processing steps, plotted quantities and relative link to each Markdown report |
 | `pyproject.toml` | Installable Python package, dependencies and supported Python versions |
 | `src/<package>/` | Reusable input readers, processing, numerical methods, plotting and validation |
 | `config/<id>_<name>.json` | Analysis parameters, input references, units and seeds |
@@ -43,15 +44,16 @@ Preserve existing naming and numbering. Otherwise use a three-digit analysis ID 
 - Test reusable methods against known values, limiting cases or an independent calculation. Cover important edge cases. Compare methods on equivalent data and criteria. Check sensitivity to consequential settings and potential data leakage where relevant.
 - Derive reported values, tables and figures from the same computed results. Reuse expensive outputs only when their inputs, code and settings match. Record any reuse. Never claim an unexecuted calculation or test succeeded.
 
-## Write for scientific review
+## Write a methods-focused report
 
-Open with the main finding, its magnitude, units and the comparison. If inconclusive, explain why. Keep the report understandable without opening the code.
+Open with the objective, the input data and what the figures display. Give readers enough detail to trace a raw observation to a plotted value without opening the code. Document the settings actually used, including relevant defaults. If a setting cannot be verified, say so.
 
-1. Explain the question, observations and data provenance.
-2. Describe the method and assumptions. Define symbols and units. Use GitHub-compatible LaTeX with `$...$` inline and `$$` on separate lines for display equations.
-3. Place evidence next to each finding. Use tables for precise values. Distinguish individual observations from aggregate statistics.
-4. Separate observations from interpretation. Discuss uncertainty, plausible alternatives, limitations and the next test that could change the conclusion.
-5. End every report with a **Reproduction** section. Include environment setup, dependencies, required inputs, configuration, tests and exact commands to run from the repository root.
+1. **Inputs and selection.** Identify the data source and version, variables, units, sampling intervals and coordinate conventions. Specify the time, depth, spatial or channel ranges used. Give counts before and after exclusions where relevant.
+2. **Processing sequence.** List operations in execution order. For each substantive step, state what went in, what was done, the parameter values and units, and what came out. Include applicable details such as missing-value handling, detrending, filter type and order, cutoff frequencies, resampling, window length and overlap, stacking, interpolation and normalization. Identify the dimension each operation acts on.
+3. **Computed quantities.** Define derived values, reference levels, sign conventions and aggregation statistics. Give equations where they clarify the computation. Use GitHub-compatible LaTeX with `$...$` inline and `$$` on separate lines for display equations.
+4. **Figures.** Explain how the processed values map to each plot or panel. Describe common settings once, then document figure-specific differences next to the relevant figure. Distinguish transformations applied to saved data from display-only choices such as gain, clipping or color limits.
+5. **Observations and quality checks.** Keep this brief. Report directly measured differences, counts, ranges and data-quality limitations relevant to reading the plots. Flag processing artifacts or uncertainty that could materially affect the comparison. Avoid speculation about causes, physical mechanisms or broader implications. When the user asks for interpretation, put it in a separate, concise section and distinguish inference from observation.
+6. End every report with a **Reproduction** section. Include environment setup, dependencies, required inputs, configuration, tests and exact commands to run from the repository root.
 
 ### Reproduction section
 
@@ -63,15 +65,16 @@ Open with the main finding, its magnitude, units and the comparison. If inconclu
 ### Figure rules
 
 - Number every plot, map, image, diagram and interactive figure. Put a caption beginning with **Figure N.** below each figure. Use one number for a multi-panel figure and label panels (a), (b) and so on.
-- Cite each figure by number in the text. Give it descriptive alt text, readable labels and units. Explain the visual encodings and key observation. Link the generating code and supporting results with relative paths.
-- Keep filenames, dimensions, axes, color limits and normalization stable across comparable revisions. Explain changes that affect interpretation.
+- Cite each figure by number in the text. Give it descriptive alt text, readable labels and units. Identify the dataset, subset and processing stage shown in the caption. Link the generating code and supporting results with relative paths.
+- Describe axes, units, direction, limits and linear or logarithmic scales. Explain what colors, lines, markers and overlays represent. For images and maps, specify the colormap, colorbar units and limits, clipping rule, interpolation and aspect ratio when relevant. State whether panels share a scale or are normalized independently.
+- Keep filenames, dimensions, axes, color limits and normalization stable across comparable revisions. Explain any settings that differ across comparisons and how they affect what is visible.
 - Inspect the rendered figures. Check for clipping, overlap, missing data, skipped or duplicated numbers and stale cross-references. Match figure numbers across formats.
 
 ## Keep the Markdown report synchronized
 
-1. Run the analysis script and save the static figures and small CSV or JSON results. Investigate warnings and disclose any that affect interpretation.
+1. Run the analysis script and save the static figures and small CSV or JSON results. Investigate warnings and disclose those that affect data quality or the plotted results.
 2. Write or update the `.md` report directly. Embed figures with relative Markdown paths. Keep implementation code and console output in the computation workflow. Routine reports require no Quarto, Jupyter, `.qmd` file or separate rendering step.
-3. After each rerun, check every affected value, table, caption, interpretation and README finding against the saved results. Verify units, rounding and comparison baselines. Automate checks for recurring numerical claims where practical. If a result changes, update the conclusion and explain why.
+3. After each rerun, check the processing description, plot settings, reported values, tables, captions and README entry against the code, configuration and saved outputs. Verify units, rounding and comparison baselines. Automate checks for recurring numerical claims where practical. Describe what changed in the inputs, processing or display and which figures were affected.
 
 ### Optional formats
 
@@ -88,4 +91,4 @@ Only on explicit request, produce a self-contained companion HTML report from th
 3. **Commit each completed analysis or revision separately and immediately push it to `main`.** Include the analysis ID and a concise description in the commit message. Use `git push origin main` or the equivalent direct GitHub operation. Do not batch unrelated analyses or create an automatic branch or PR.
 4. Verify the commit reached the remote. If permissions, conflicts or branch protection prevent the push, preserve the work and explain the blocker. Never force-push, bypass protections, discard user edits or silently switch to a pull request.
 5. **After every report generation or update, start the final reply with a clickable GitHub link to each new or updated Markdown report.** Use the report title as the link text and the direct GitHub file view on `main` (or the branch the user requested). Verify that each link points to the latest pushed version. Include the link again on every revision, even if the URL is unchanged. If the push or verification failed, say so explicitly and do not present an older report as current.
-6. Summarize the key finding, verification status and material limitations. Include the commit link separately and the HTML link only when requested.
+6. Briefly summarize what was processed and plotted, what changed, which checks passed and any material limitations. Include the commit link separately and the HTML link only when requested.
