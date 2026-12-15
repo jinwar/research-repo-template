@@ -51,7 +51,14 @@ Open with the main finding, its magnitude, units and the comparison. If inconclu
 2. Describe the method and assumptions. Define symbols and units. Use GitHub-compatible LaTeX with `$...$` inline and `$$` on separate lines for display equations.
 3. Place evidence next to each finding. Use tables for precise values. Distinguish individual observations from aggregate statistics.
 4. Separate observations from interpretation. Discuss uncertainty, plausible alternatives, limitations and the next test that could change the conclusion.
-5. Link the source, configuration, outputs, tests and reproduction instructions. Provide the environment setup and exact commands.
+5. End every report with a **Reproduction** section. Include environment setup, dependencies, required inputs, configuration, tests and exact commands to run from the repository root.
+
+### Reproduction section
+
+- For each figure, list every project Python file required to reproduce it. Include the entry-point script and any local modules it depends on for reading data, preprocessing, computation, validation or plotting, including indirectly imported files. Link each file by its repository path using a relative Markdown link.
+- Use a table with columns for **Figure**, **Python scripts and imported modules**, **Inputs and configuration**, **Command** and **Output file**. Distinguish scripts to run from modules they import. Group figures only when they share the same workflow, and identify each figure number and output filename.
+- If several figures share prerequisites, list the shared Python files once in this section and explicitly reference that list in the relevant rows. List third-party dependencies in the environment setup. For a figure produced without Python, identify its actual source and reproduction method.
+- Verify that every figure is covered, every linked file exists and the commands regenerate the stated outputs. Disclose any steps that could not be verified.
 
 ### Figure rules
 
