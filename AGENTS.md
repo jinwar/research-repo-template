@@ -8,7 +8,7 @@ Apply these instructions to every analysis in this repository. Follow any explic
 2. **Use Python and plain Markdown by default.** Run Python scripts to generate static figures and numerical outputs. Write the scientific report directly in the GitHub-readable `.md` file. Build HTML only when the user explicitly requests HTML or an interactive report for the current task.
 3. **Number every figure in each report.** Begin at Figure 1 in every report. Number consecutively in reading order.
 4. **Make Python code reusable.** Prefer extending an importable package over duplicating logic in scripts, notebooks or reports.
-5. **Focus reports on how the data were processed and plotted.** Keep observations brief and quantitative. Reserve scientific interpretation for requests that call for it.
+5. **Focus reports on how the data were processed and plotted.** Keep observations brief and quantitative. Offer scientific interpretation only when requested. Include the user’s own comments and interpretations in the notebook or report when they ask.
 
 A question about existing work calls for an answer. If no files change, do not create a commit.
 
@@ -52,8 +52,12 @@ Open with the objective, the input data and what the figures display. Give reade
 2. **Processing sequence.** List operations in execution order. For each substantive step, state what went in, what was done, the parameter values and units, and what came out. Include applicable details such as missing-value handling, detrending, filter type and order, cutoff frequencies, resampling, window length and overlap, stacking, interpolation and normalization. Identify the dimension each operation acts on.
 3. **Computed quantities.** Define derived values, reference levels, sign conventions and aggregation statistics. Give equations where they clarify the computation. Use GitHub-compatible LaTeX with `$...$` inline and `$$` on separate lines for display equations.
 4. **Figures.** Explain how the processed values map to each plot or panel. Describe common settings once, then document figure-specific differences next to the relevant figure. Distinguish transformations applied to saved data from display-only choices such as gain, clipping or color limits.
-5. **Observations and quality checks.** Keep this brief. Report directly measured differences, counts, ranges and data-quality limitations relevant to reading the plots. Flag processing artifacts or uncertainty that could materially affect the comparison. Avoid speculation about causes, physical mechanisms or broader implications. When the user asks for interpretation, put it in a separate, concise section and distinguish inference from observation.
+5. **Observations and quality checks.** Keep this brief. Report directly measured differences, counts, ranges and data-quality limitations relevant to reading the plots. Flag processing artifacts or uncertainty that could materially affect the comparison. Avoid speculation about causes, physical mechanisms or broader implications. When the user requests the agent’s interpretation, put it in a separate, concise section and distinguish inference from observation.
 6. End every report with a **Reproduction** section. Include environment setup, dependencies, required inputs, configuration, tests and exact commands to run from the repository root.
+
+### User comments and interpretations
+
+When the user asks to include their comments or interpretation, add them beside the relevant figure or result in the requested document. In a notebook, use a Markdown cell. In a report, use a short paragraph. Identify the contribution as the user’s comment or interpretation and keep it distinct from computed observations. Preserve their meaning, qualifications and level of certainty. Quote verbatim when requested. Do not add new interpretations, present a hypothesis as a verified result or treat discussion alone as a request to include it.
 
 ### Reproduction section
 
